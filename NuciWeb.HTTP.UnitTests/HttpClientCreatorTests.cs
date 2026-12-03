@@ -52,6 +52,22 @@ namespace NuciWeb.HTTP.UnitTests
     }
 
     [Test]
+    public void GivenDefaultHttpVersion_WhenCreate_ThenClientPrefersHttp2WithFallback()
+    {
+        HttpClient client = HttpClientCreator.Create(DefaultUserAgent);
+
+        Assert.That(client.DefaultVersionPolicy, Is.EqualTo(HttpVersionPolicy.RequestVersionOrLower));
+    }
+
+    [Test]
+    public void GivenHttpVersion_WhenCreate_ThenClientPrefersTheVersionWithFallback()
+    {
+        HttpClient client = HttpClientCreator.Create(DefaultUserAgent, HttpVersion.Version11);
+
+        Assert.That(client.DefaultVersionPolicy, Is.EqualTo(HttpVersionPolicy.RequestVersionOrLower));
+    }
+
+    [Test]
     public void GivenHttpVersion_WhenCreateAsync_ThenClientUsesSpecifiedVersion()
     {
         Mock<IUserAgentFetcher> userAgentFetcherMock = new();

@@ -3,24 +3,24 @@ using System.Reflection;
 using System.Threading.Tasks;
 using NUnit.Framework;
 
-namespace NuciWeb.HTTP.UnitTests;
-
-[TestFixture]
-public class UserAgentFetcherTests
+namespace NuciWeb.HTTP.UnitTests
 {
-    private Func<Task<string>> originalFetchHtmlAsync = null!;
+    [TestFixture]
+    public sealed class UserAgentFetcherTests
+    {
+        private Func<Task<string>> originalFetchHtmlAsync = null!;
 
-    [SetUp]
-    public void SetUp()
-        => originalFetchHtmlAsync = GetFetchHtmlAsync();
+        [SetUp]
+        public void SetUp()
+            => originalFetchHtmlAsync = GetFetchHtmlAsync();
 
-    [TearDown]
-    public void TearDown()
-        => SetFetchHtmlAsync(originalFetchHtmlAsync);
+        [TearDown]
+        public void TearDown()
+            => SetFetchHtmlAsync(originalFetchHtmlAsync);
 
     [Test]
     public void GivenUserAgentFetcher_WhenInspectingType_ThenImplementsIUserAgentFetcher()
-        => Assert.That(typeof(IUserAgentFetcher).IsAssignableFrom(typeof(UserAgentFetcher)), Is.True);
+        => Assert.That(typeof(IUserAgentFetcher).IsAssignableFrom(typeof(UserAgentFetcher)));
 
     [Test]
     public void GivenUserAgentFetcherType_WhenGettingSourceUrlViaReflection_ThenReturnsExpectedUrl()
@@ -126,5 +126,6 @@ public class UserAgentFetcherTests
     {
         FieldInfo fieldInfo = typeof(UserAgentFetcher).GetField("FetchHtmlAsync", BindingFlags.NonPublic | BindingFlags.Static)!;
         fieldInfo.SetValue(null, fetchHtmlAsync);
+    }
     }
 }

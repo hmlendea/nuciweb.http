@@ -6,17 +6,18 @@ using System.Net.Http;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Reflection;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
 
-namespace NuciWeb.HTTP.UnitTests;
-
-[TestFixture]
-[NonParallelizable]
-public class NetworkUtilsTests
+namespace NuciWeb.HTTP.UnitTests
 {
-    private const BindingFlags PrivateStaticBindingFlags = BindingFlags.NonPublic | BindingFlags.Static;
+    [TestFixture]
+    [NonParallelizable]
+    public sealed class NetworkUtilsTests
+    {
+        private const BindingFlags PrivateStaticBindingFlags = BindingFlags.NonPublic | BindingFlags.Static;
 
     private List<string> originalPingHosts = [];
     private List<string> originalTcpHosts = [];
@@ -883,7 +884,7 @@ public class NetworkUtilsTests
 
                 if (!string.IsNullOrEmpty(response.Body))
                 {
-                    byte[] payload = System.Text.Encoding.UTF8.GetBytes(response.Body);
+                    byte[] payload = Encoding.UTF8.GetBytes(response.Body);
                     listenerContext.Response.ContentLength64 = payload.Length;
 
                     await listenerContext.Response.OutputStream.WriteAsync(payload, cancellationToken);
@@ -911,4 +912,5 @@ public class NetworkUtilsTests
     }
 
     private sealed record ProbeResponse(HttpStatusCode StatusCode, string Body);
+    }
 }

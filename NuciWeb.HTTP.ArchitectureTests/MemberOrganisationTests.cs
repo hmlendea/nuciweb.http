@@ -10,6 +10,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenMembersDeclareAccessibility(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -26,6 +27,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenMembersFollowTheDocumentedOrder(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -42,6 +44,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenFieldsFollowTheDocumentedSubgroupOrder(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);

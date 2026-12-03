@@ -82,6 +82,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
             {
                 "NuciWeb.HTTP/NuciWeb.HTTP.csproj",
                 "NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj",
+                "NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj",
                 "NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj",
             }));
         }

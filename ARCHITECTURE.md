@@ -304,6 +304,7 @@ The library includes comprehensive unit tests that verify public API contracts, 
 
 **Test Projects and Levels:**
 
+- `NuciWeb.HTTP.IntegrationTests` (NUnit-based; deterministic loopback HTTP integration coverage)
 - `NuciWeb.HTTP.UnitTests` (NUnit-based; ~300 lines across 3 test fixtures)
   - Unit-level tests for `HttpClientCreator`, `NetworkUtils`, and `UserAgentFetcher`
   - Mocking via Moq for `IUserAgentFetcher` and reflection-based probe injection
@@ -334,7 +335,8 @@ The library includes comprehensive unit tests that verify public API contracts, 
 Execute the principal automated verification with:
 
 ```bash
-dotnet test NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj
+dotnet test NuciWeb.HTTP.slnx
+dotnet test NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj
 ```
 
 For coverage analysis:

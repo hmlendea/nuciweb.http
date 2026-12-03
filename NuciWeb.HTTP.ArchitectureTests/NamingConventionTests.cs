@@ -10,6 +10,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenBuiltInAliasesAreUsed(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -26,6 +27,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenTypesUsePascalCase(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -42,6 +44,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenMethodsUsePascalCase(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -57,6 +60,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
 
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenPrivateFieldsAvoidUnderscorePrefixes(string sourcePrefix)
         {
@@ -73,6 +77,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
 
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenInterfacesUseTheIPrefix(string sourcePrefix)
         {
@@ -88,6 +93,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         }
 
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenBooleanNamesUsePermittedForms(string sourcePrefix)

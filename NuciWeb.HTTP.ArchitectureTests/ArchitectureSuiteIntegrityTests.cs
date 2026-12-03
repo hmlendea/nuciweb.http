@@ -26,6 +26,10 @@ namespace NuciWeb.HTTP.ArchitectureTests
                     ArchitectureResources.GetResourcePaths(ArchitectureResources.ArchitectureTestSourcePrefix),
                     Is.Not.Empty,
                     "No architecture test sources were embedded.");
+                Assert.That(
+                    ArchitectureResources.GetResourcePaths(ArchitectureResources.IntegrationTestSourcePrefix),
+                    Is.Not.Empty,
+                    "No integration test sources were embedded.");
             });
         }
 
@@ -56,6 +60,9 @@ namespace NuciWeb.HTTP.ArchitectureTests
                     Is.Not.Empty);
                 Assert.That(
                     ArchitectureResources.ReadResource(ArchitectureResources.ProjectFilePrefix, "NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj"),
+                    Is.Not.Empty);
+                Assert.That(
+                    ArchitectureResources.ReadResource(ArchitectureResources.ProjectFilePrefix, "NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj"),
                     Is.Not.Empty);
             });
         }

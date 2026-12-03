@@ -14,6 +14,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenEveryFileDeclaresOneMatchingTopLevelType(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -36,6 +37,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenTheyUseBlockNamespaces(string sourcePrefix)
         {
             foreach (string source in SourceAnalysis.GetSources(sourcePrefix))
@@ -49,6 +51,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenTheyUseTheRequiredFileDirectives(string sourcePrefix)
         {
             foreach (string source in SourceAnalysis.GetSources(sourcePrefix))
@@ -68,6 +71,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenUsingGroupsAreAlphabetised(string sourcePrefix)
         {
             foreach (string source in SourceAnalysis.GetSources(sourcePrefix))
@@ -81,6 +85,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenNoNestedTypesAreImplicitlyPublic(string sourcePrefix)
         {
             foreach (string source in SourceAnalysis.GetSources(sourcePrefix))

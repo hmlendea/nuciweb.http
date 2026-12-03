@@ -80,7 +80,7 @@ dotnet test NuciWeb.HTTP.slnx
 - One type per file (exceptions: small related types)
 - File name matches the type name
 - Use `NuciWeb.HTTP` namespace for the main library
-- Use `NuciWeb.HTTP.UnitTests` namespace for tests
+- Use `NuciWeb.HTTP.UnitTests` namespace for unit tests and `NuciWeb.HTTP.IntegrationTests` namespace for integration tests
 
 ### Documentation
 
@@ -121,7 +121,7 @@ dotnet test NuciWeb.HTTP.slnx --filter "FullyQualifiedName~HttpClientCreatorTest
 
 ### Test Standards
 
-- Place tests in `NuciWeb.HTTP.UnitTests` project
+- Place unit tests in `NuciWeb.HTTP.UnitTests` and network-backed integration tests in `NuciWeb.HTTP.IntegrationTests`
 - Mirror the source project structure
 - Name test classes: `{TypeName}Tests`
 - Name test methods: `{MethodName}_{Scenario}_{ExpectedResult}`

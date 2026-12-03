@@ -12,6 +12,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         internal const string ProductionSourcePrefix = "ProductionSources/";
         internal const string UnitTestSourcePrefix = "UnitTestSources/";
         internal const string ArchitectureTestSourcePrefix = "ArchitectureTestSources/";
+        internal const string IntegrationTestSourcePrefix = "IntegrationTestSources/";
         internal const string ProjectFilePrefix = "ProjectFiles/";
 
         internal static IReadOnlyList<string> GetResourcePaths(string prefix)

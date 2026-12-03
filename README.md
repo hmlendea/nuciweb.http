@@ -243,6 +243,7 @@ The solution separates the distributable library from its NUnit unit tests.
 | Project | Type | Purpose |
 |---------|------|---------|
 | `NuciWeb.HTTP/NuciWeb.HTTP.csproj` | .NET library | Implements the public HTTP and network utility APIs |
+| `NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj` | NUnit integration test project | Verifies local HTTP transport, request handling, factory integration, and network utilities |
 | `NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj` | NUnit test project | Verifies public contracts, error handling, caching, and probe coordination |
 
 ## 🏗️ Architecture

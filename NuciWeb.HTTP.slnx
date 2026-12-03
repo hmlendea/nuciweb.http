@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="NuciWeb.HTTP/NuciWeb.HTTP.csproj" />
   <Project Path="NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj" />
+  <Project Path="NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj" />
   <Project Path="NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj" />
 </Solution>

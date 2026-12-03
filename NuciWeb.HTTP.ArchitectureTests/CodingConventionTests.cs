@@ -11,6 +11,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenExplicitTypesAreUsed(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -27,6 +28,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenNoTernaryExpressionsAreUsed(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -42,6 +44,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
 
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenNoNullCoalescingOperatorIsUsed(string sourcePrefix)
         {
@@ -58,6 +61,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
 
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenLogicalOperatorsAreNotMixed(string sourcePrefix)
         {
@@ -73,6 +77,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         }
 
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenNoTuplesAreUsed(string sourcePrefix)
@@ -89,6 +94,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         }
 
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenNoTopLevelStatementsAreUsed(string sourcePrefix)
@@ -104,6 +110,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
             });
         }
 
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
@@ -120,6 +127,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
             });
         }
 
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
@@ -139,6 +147,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenEveryControlFlowBodyUsesBraces(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -155,6 +164,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenNoPublicConstantFieldsAreDeclared(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -171,6 +181,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenNullComparisonsUsePatterns(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -187,6 +198,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenCaughtExceptionsAreRethrownBare(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -203,6 +215,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenEmptyCatchBlocksAreDocumented(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -219,6 +232,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenMethodsHaveAtMostSevenParameters(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -235,6 +249,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenLinesRespectTheDocumentedWidths(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -252,6 +267,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenExpressionBodiesStartWithTheArrow(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);
@@ -268,6 +284,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase(ArchitectureResources.ProductionSourcePrefix)]
         [TestCase(ArchitectureResources.UnitTestSourcePrefix)]
         [TestCase(ArchitectureResources.ArchitectureTestSourcePrefix)]
+        [TestCase(ArchitectureResources.IntegrationTestSourcePrefix)]
         public void GivenSources_WhenChecked_ThenNoInlineFullyQualifiedTypesAreUsed(string sourcePrefix)
         {
             IReadOnlyList<string> sources = SourceAnalysis.GetSources(sourcePrefix);

@@ -14,11 +14,13 @@ namespace NuciWeb.HTTP.ArchitectureTests
             "NuciWeb.HTTP/NuciWeb.HTTP.csproj",
             "NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj",
             "NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj",
+            "NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj",
         ];
 
         [TestCase("NuciWeb.HTTP/NuciWeb.HTTP.csproj")]
         [TestCase("NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj")]
         [TestCase("NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj")]
+        [TestCase("NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj")]
         public void GivenProjects_WhenLoaded_ThenTheTargetFrameworkIsNet10(string projectPath)
         {
             XDocument project = LoadProject(projectPath);
@@ -29,6 +31,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase("NuciWeb.HTTP/NuciWeb.HTTP.csproj")]
         [TestCase("NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj")]
         [TestCase("NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj")]
+        [TestCase("NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj")]
         public void GivenProjects_WhenLoaded_ThenImplicitUsingsAreDisabled(string projectPath)
         {
             XDocument project = LoadProject(projectPath);
@@ -39,6 +42,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase("NuciWeb.HTTP/NuciWeb.HTTP.csproj")]
         [TestCase("NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj")]
         [TestCase("NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj")]
+        [TestCase("NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj")]
         public void GivenProjects_WhenLoaded_ThenTheLatestLanguageVersionIsUsed(string projectPath)
         {
             XDocument project = LoadProject(projectPath);
@@ -49,6 +53,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase("NuciWeb.HTTP/NuciWeb.HTTP.csproj")]
         [TestCase("NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj")]
         [TestCase("NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj")]
+        [TestCase("NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj")]
         public void GivenProjects_WhenLoaded_ThenNullableReferencesAreEnabled(string projectPath)
         {
             XDocument project = LoadProject(projectPath);
@@ -58,6 +63,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
 
         [TestCase("NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj")]
         [TestCase("NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj")]
+        [TestCase("NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj")]
         public void GivenTestProjects_WhenLoaded_ThenTheTestFlagsAreDeclared(string projectPath)
         {
             XDocument project = LoadProject(projectPath);
@@ -73,6 +79,7 @@ namespace NuciWeb.HTTP.ArchitectureTests
         [TestCase("NuciWeb.HTTP/NuciWeb.HTTP.csproj")]
         [TestCase("NuciWeb.HTTP.UnitTests/NuciWeb.HTTP.UnitTests.csproj")]
         [TestCase("NuciWeb.HTTP.ArchitectureTests/NuciWeb.HTTP.ArchitectureTests.csproj")]
+        [TestCase("NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj")]
         public void GivenProjects_WhenLoaded_ThenPackageReferencesAreAlphabetical(string projectPath)
         {
             XDocument project = LoadProject(projectPath);
@@ -147,6 +154,17 @@ namespace NuciWeb.HTTP.ArchitectureTests
                 GetProjectReferences(project),
                 Has.Some.EqualTo("../NuciWeb.HTTP/NuciWeb.HTTP.csproj"),
                 "The unit test project must reference the production project.");
+        }
+
+        [Test]
+        public void GivenIntegrationTestProject_WhenLoaded_ThenItReferencesTheProductionProject()
+        {
+            XDocument project = LoadProject("NuciWeb.HTTP.IntegrationTests/NuciWeb.HTTP.IntegrationTests.csproj");
+
+            Assert.That(
+                GetProjectReferences(project),
+                Has.Some.EqualTo("../NuciWeb.HTTP/NuciWeb.HTTP.csproj"),
+                "The integration test project must reference the production project.");
         }
 
         [Test]

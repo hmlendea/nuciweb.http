@@ -8,6 +8,7 @@ This security policy describes how security vulnerabilities are managed in the N
 - [Reporting a Vulnerability](#-reporting-a-vulnerability)
 - [Scope](#-scope)
 - [Disclosure Policy](#-disclosure-policy)
+- [Automated Security Scanning](#-automated-security-scanning)
 - [Safe Harbour](#-safe-harbour)
 
 ## 🛡️ Supported Versions
@@ -47,6 +48,14 @@ This project follows coordinated disclosure:
 2. A remediation plan is prepared and validated.
 3. Public disclosure is published after a fix, mitigation, or agreed risk decision is available.
 4. Credit is attributed in accordance with reporter preference and project policy.
+
+## 🔍 Automated Security Scanning
+
+This repository runs automated security scans on pushes and pull requests targeting `master`, and on a weekly schedule. The scan includes:
+- **Vulnerable dependency detection** through `dotnet list package --vulnerable --include-transitive`
+- **CodeQL analysis** for the C# source after a successful build
+
+Results are published to the [Security](https://github.com/hmlendea/nuciweb.http/security) tab and the [Actions](https://github.com/hmlendea/nuciweb.http/actions/workflows/security.yml) workflow page.
 
 ## 🧾 Safe Harbour
 

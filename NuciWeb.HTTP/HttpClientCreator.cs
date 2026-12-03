@@ -13,6 +13,12 @@ namespace NuciWeb.HTTP
         /// <summary>
         /// Gets the default HTTP version used by created clients.
         /// </summary>
+        /// <remarks>
+        /// The version applies to every request, including requests created manually with
+        /// <see cref="HttpRequestMessage"/>: HTTP/2 is requested first and the request falls back
+        /// to a lower version when the server cannot honour it. A request that explicitly specifies
+        /// a higher version, or a policy other than <see cref="HttpVersionPolicy.RequestVersionOrLower"/>, supersedes this default.
+        /// </remarks>
         public static Version DefaultHttpVersion => HttpVersion.Version20;
 
         /// <summary>
@@ -77,12 +83,23 @@ namespace NuciWeb.HTTP
         /// Creates a new <see cref="HttpClient"/> instance using the provided user-agent value and HTTP version.
         /// </summary>
         /// <param name="userAgent">The user-agent value to assign to the default request headers.</param>
-        /// <param name="httpVersion">The HTTP version to request by default.</param>
+        /// <param name="httpVersion">The HTTP version to prefer by default, falling back to a lower version when unavailable.</param>
         /// <returns>A configured <see cref="HttpClient"/> instance.</returns>
         public static HttpClient Create(string userAgent, Version httpVersion)
         {
-            HttpClient httpClient = new();
-            httpClient.DefaultRequestVersion = httpVersion;
+            ArgumentNullException.ThrowIfNull(httpVersion);
+
+            HttpVersionPolicyHandler versionPolicyHandler = new(httpVersion)
+            {
+                InnerHandler = new HttpClientHandler()
+            };
+
+            HttpClient httpClient = new(versionPolicyHandler)
+            {
+                DefaultRequestVersion = httpVersion,
+                DefaultVersionPolicy = HttpVersionPolicy.RequestVersionOrLower
+            };
+
             httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
 
             return httpClient;

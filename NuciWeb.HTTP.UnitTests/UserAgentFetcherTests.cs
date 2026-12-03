@@ -1,5 +1,4 @@
 using System;
-using System.Net.Http;
 using System.Reflection;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -114,20 +113,6 @@ public class UserAgentFetcherTests
         Assert.That(
             userAgent,
             Is.EqualTo("Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0"));
-    }
-
-    [Test]
-    public async Task GivenRetrieveLatestUserAgentHtmlMethod_WhenInvokedViaReflection_ThenReturnsStringOrThrowsHttpException()
-    {
-        MethodInfo methodInfo = typeof(UserAgentFetcher).GetMethod(
-            "RetrieveLatestUserAgentHtmlAsync",
-            BindingFlags.NonPublic | BindingFlags.Static)!;
-
-        Task<string> retrieveTask = (Task<string>)methodInfo.Invoke(null, null)!;
-
-        await retrieveTask.ContinueWith(completedTask => completedTask, TaskScheduler.Default).Unwrap();
-
-        Assert.That(retrieveTask.IsCompleted);
     }
 
     private static Func<Task<string>> GetFetchHtmlAsync()

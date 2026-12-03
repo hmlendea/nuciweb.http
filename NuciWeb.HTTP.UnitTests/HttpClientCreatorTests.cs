@@ -1,4 +1,5 @@
 using System;
+using System.Net;
 using System.Net.Http;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -31,6 +32,35 @@ public class HttpClientCreatorTests
         HttpClient client = HttpClientCreator.Create(userAgent);
 
         Assert.That(client.DefaultRequestHeaders.UserAgent.ToString(), Is.EqualTo(userAgent));
+    }
+
+    [Test]
+    public void WhenCreate_ThenClientUsesHttp2ByDefault()
+    {
+        HttpClient client = HttpClientCreator.Create(DefaultUserAgent);
+
+        Assert.That(client.DefaultRequestVersion, Is.EqualTo(HttpVersion.Version20));
+    }
+
+    [Test]
+    public void GivenHttpVersion_WhenCreate_ThenClientUsesSpecifiedVersion()
+    {
+        HttpClient client = HttpClientCreator.Create(DefaultUserAgent, HttpVersion.Version11);
+
+        Assert.That(client.DefaultRequestVersion, Is.EqualTo(HttpVersion.Version11));
+    }
+
+    [Test]
+    public void GivenHttpVersion_WhenCreateAsync_ThenClientUsesSpecifiedVersion()
+    {
+        Mock<IUserAgentFetcher> userAgentFetcherMock = new();
+        userAgentFetcherMock
+            .Setup(x => x.GetUserAgent())
+            .ReturnsAsync(DefaultUserAgent);
+
+        HttpClient client = HttpClientCreator.CreateAsync(userAgentFetcherMock.Object, HttpVersion.Version11).Result;
+
+        Assert.That(client.DefaultRequestVersion, Is.EqualTo(HttpVersion.Version11));
     }
 
     [Test]

@@ -1,6 +1,7 @@
 [![Donate](https://img.shields.io/badge/-%E2%99%A5%20Donate-%23ff69b4)](https://hmlendea.go.ro/funding)
 [![Latest Release](https://img.shields.io/github/v/release/hmlendea/nuciweb.http)](https://github.com/hmlendea/nuciweb.http/releases/latest)
 [![Build Status](https://github.com/hmlendea/nuciweb.http/actions/workflows/dotnet.yml/badge.svg)](https://github.com/hmlendea/nuciweb.http/actions/workflows/dotnet.yml)
+[![Security Scan](https://github.com/hmlendea/nuciweb.http/actions/workflows/security.yml/badge.svg)](https://github.com/hmlendea/nuciweb.http/actions/workflows/security.yml)
 [![NuGet](https://img.shields.io/nuget/v/NuciWeb.HTTP)](https://nuget.org/packages/NuciWeb.HTTP)
 [![License](https://img.shields.io/github/license/hmlendea/nuciweb.http)](https://github.com/hmlendea/nuciweb.http/blob/master/LICENSE)
 
@@ -32,6 +33,7 @@ NuciWeb.HTTP is a .NET 10 library for creating `HttpClient` instances with confi
   - [Test](#test)
   - [Continuous Integration](#continuous-integration)
   - [Dependencies](#dependencies)
+- [GitHub Actions](#github-actions)
 - [Project Structure](#project-structure)
   - [Projects and Packages](#projects-and-packages)
 - [Architecture](#architecture)
@@ -223,6 +225,14 @@ The `.NET` workflow restores dependencies, compiles the solution, and executes a
 | Package | Version | Scope | Purpose |
 |---------|---------|-------|---------|
 | `NuciExtensions` | 5.3.1 | Runtime | Randomises connectivity endpoint and public IP provider order |
+⚙️ GitHub Actions
+
+| Workflow | Purpose | What it does |
+|----------|---------|--------------|
+| [.NET](https://github.com/hmlendea/nuciweb.http/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores dependencies, builds the solution, and runs tests for pushes and pull requests targeting `master`. |
+| [GitHub Release](https://github.com/hmlendea/nuciweb.http/blob/master/.github/workflows/github-release.yml) | GitHub package releases | Creates and uploads NuGet packages for published GitHub releases. |
+| [NuGet.org Release](https://github.com/hmlendea/nuciweb.http/blob/master/.github/workflows/nuget-release.yml) | NuGet.org publishing | Creates and publishes the NuGet package for published GitHub releases using OIDC. |
+| [Security](https://github.com/hmlendea/nuciweb.http/blob/master/.github/workflows/security.yml) | Security scanning | Checks vulnerable dependencies and runs CodeQL analysis for pushes, pull requests, and a weekly schedule. |
 
 ## 🗂️ Project Structure
 

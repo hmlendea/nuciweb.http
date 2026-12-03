@@ -56,7 +56,9 @@ namespace NuciWeb.HTTP
         /// <param name="uaFetcher">The user-agent fetcher used to retrieve the header value.</param>
         /// <param name="httpVersion">The HTTP version to request by default.</param>
         /// <returns>A configured <see cref="HttpClient"/> instance.</returns>
-        public static async Task<HttpClient> CreateAsync(IUserAgentFetcher uaFetcher, Version httpVersion)
+        public static async Task<HttpClient> CreateAsync(
+            IUserAgentFetcher uaFetcher,
+            Version httpVersion)
         {
             string userAgent = await uaFetcher.GetUserAgent().ConfigureAwait(false);
 

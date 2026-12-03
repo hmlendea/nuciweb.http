@@ -3,15 +3,16 @@ using System.Net;
 using System.Net.Http;
 using System.Reflection;
 using System.Threading.Tasks;
+
 using Moq;
 using NUnit.Framework;
 
-namespace NuciWeb.HTTP.UnitTests;
-
-[TestFixture]
-public class HttpClientCreatorTests
+namespace NuciWeb.HTTP.UnitTests
 {
-    private Func<Task<string>> originalFetchHtmlAsync = null!;
+    [TestFixture]
+    public sealed class HttpClientCreatorTests
+    {
+        private Func<Task<string>> originalFetchHtmlAsync = null!;
 
     private static string DefaultUserAgent =>
         "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0";
@@ -35,7 +36,7 @@ public class HttpClientCreatorTests
     }
 
     [Test]
-    public void WhenCreate_ThenClientUsesHttp2ByDefault()
+    public void GivenDefaultHttpVersion_WhenCreate_ThenClientUsesHttp2ByDefault()
     {
         HttpClient client = HttpClientCreator.Create(DefaultUserAgent);
 
@@ -58,7 +59,8 @@ public class HttpClientCreatorTests
             .Setup(x => x.GetUserAgent())
             .ReturnsAsync(DefaultUserAgent);
 
-        HttpClient client = HttpClientCreator.CreateAsync(userAgentFetcherMock.Object, HttpVersion.Version11).Result;
+        HttpClient client =
+            HttpClientCreator.CreateAsync(userAgentFetcherMock.Object, HttpVersion.Version11).Result;
 
         Assert.That(client.DefaultRequestVersion, Is.EqualTo(HttpVersion.Version11));
     }
@@ -102,7 +104,7 @@ public class HttpClientCreatorTests
 
     [Test]
     public void GivenNullUserAgentFetcher_WhenCreateAsync_ThenThrowsNullReferenceException()
-        => Assert.ThrowsAsync<System.NullReferenceException>(
+        => Assert.ThrowsAsync<NullReferenceException>(
             async () => await HttpClientCreator.CreateAsync((IUserAgentFetcher)null!));
 
     [Test]
@@ -163,5 +165,6 @@ public class HttpClientCreatorTests
     {
         FieldInfo fieldInfo = typeof(UserAgentFetcher).GetField("FetchHtmlAsync", BindingFlags.NonPublic | BindingFlags.Static)!;
         fieldInfo.SetValue(null, fetchHtmlAsync);
+    }
     }
 }

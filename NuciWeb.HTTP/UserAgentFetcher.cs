@@ -10,6 +10,10 @@ namespace NuciWeb.HTTP
     /// </summary>
     public sealed class UserAgentFetcher : IUserAgentFetcher
     {
+        private static Func<Task<string>> FetchHtmlAsync = RetrieveLatestUserAgentHtmlAsync;
+
+        private string cachedValue = null!;
+
         private static string FallbackUserAgent =>
             "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0";
 
@@ -18,10 +22,6 @@ namespace NuciWeb.HTTP
 
         private static string UserAgentPattern =>
             @"Mozilla\/[1-9]\.[0-9] \(.*; Linux.*x86_64.*?Firefox\/[\d.]+";
-
-        private static Func<Task<string>> FetchHtmlAsync = RetrieveLatestUserAgentHtmlAsync;
-
-        private string cachedValue = null!;
 
         /// <summary>
         /// Retrieves a user-agent string, using a cached value if available.

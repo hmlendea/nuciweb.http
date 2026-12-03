@@ -19,25 +19,13 @@ namespace NuciWeb.HTTP
     public static class NetworkUtils
     {
         private static readonly HttpClient HttpClient = CreateHttpClient();
+        private static readonly ConcurrentDictionary<string, CacheEntry> Cache = new();
         private static readonly TimeSpan ReverseLookupCacheDuration = TimeSpan.FromMinutes(5);
         private static readonly TimeSpan PublicIpAddressCacheDuration = TimeSpan.FromMinutes(2);
         private static readonly int PingTimeoutMilliseconds = 2000;
         private static readonly int TcpConnectionTimeoutMilliseconds = 2000;
         private static readonly int HttpProbeTimeoutMilliseconds = 3000;
         private static readonly int HttpsPort = 443;
-        private static string PublicIpAddressCacheKey => "public-ip-address";
-        private static string HostnamesCacheKeyPrefix => "hostnames:";
-        private static string DefaultUserAgent => "InternetAccessCheck/1.0";
-        private static readonly ConcurrentDictionary<string, CacheEntry> Cache = new();
-
-        private static Func<string, int, CancellationToken, Task<IPStatus>> PingProbeAsync =
-            SendPingProbeAsync;
-
-        private static Func<string, int, CancellationToken, Task<bool>> TcpProbeAsync =
-            SendTcpProbeAsync;
-
-        private static Func<string, CancellationToken, Task<HttpStatusCode>> HttpProbeAsync =
-            SendHttpProbeAsync;
 
         private static readonly List<string> PingHosts =
         [
@@ -231,6 +219,19 @@ namespace NuciWeb.HTTP
 
         private sealed record CacheEntry(object Value, DateTimeOffset ExpiresAt);
 
+        private static string PublicIpAddressCacheKey => "public-ip-address";
+        private static string HostnamesCacheKeyPrefix => "hostnames:";
+        private static string DefaultUserAgent => "InternetAccessCheck/1.0";
+
+        private static Func<string, int, CancellationToken, Task<IPStatus>> PingProbeAsync =
+            SendPingProbeAsync;
+
+        private static Func<string, int, CancellationToken, Task<bool>> TcpProbeAsync =
+            SendTcpProbeAsync;
+
+        private static Func<string, CancellationToken, Task<HttpStatusCode>> HttpProbeAsync =
+            SendHttpProbeAsync;
+
         /// <summary>
         /// Checks if the system has internet access.
         /// </summary>
@@ -384,7 +385,9 @@ namespace NuciWeb.HTTP
                 new AggregateException(errors));
         }
 
-        private static bool TryNormalisePublicIpAddress(string response, out string publicIpAddress)
+        private static bool TryNormalisePublicIpAddress(
+            string response,
+            out string publicIpAddress)
         {
             publicIpAddress = string.Empty;
 
@@ -465,7 +468,10 @@ namespace NuciWeb.HTTP
 
                 try
                 {
-                    IPStatus replyStatus = await PingProbeAsync(host, PingTimeoutMilliseconds, cancellationToken).ConfigureAwait(false);
+                    IPStatus replyStatus = await PingProbeAsync(
+                        host,
+                        PingTimeoutMilliseconds,
+                        cancellationToken).ConfigureAwait(false);
 
                     if (replyStatus.Equals(IPStatus.Success))
                     {
@@ -496,7 +502,10 @@ namespace NuciWeb.HTTP
 
                 try
                 {
-                    bool hasConnected = await TcpProbeAsync(host, HttpsPort, cancellationToken).ConfigureAwait(false);
+                    bool hasConnected = await TcpProbeAsync(
+                        host,
+                        HttpsPort,
+                        cancellationToken).ConfigureAwait(false);
 
                     if (hasConnected)
                     {
@@ -527,9 +536,14 @@ namespace NuciWeb.HTTP
 
                 try
                 {
-                    HttpStatusCode responseStatusCode = await HttpProbeAsync(url, cancellationToken).ConfigureAwait(false);
+                    HttpStatusCode responseStatusCode = await HttpProbeAsync(
+                        url,
+                        cancellationToken).ConfigureAwait(false);
 
-                    if ((int)responseStatusCode >= 200 && (int)responseStatusCode < 500)
+                    bool isSuccessStatusCode = (int)responseStatusCode >= 200 &&
+                        (int)responseStatusCode < 500;
+
+                    if (isSuccessStatusCode)
                     {
                         return true;
                     }
@@ -571,9 +585,12 @@ namespace NuciWeb.HTTP
             using CancellationTokenSource cancellationTokenSource =
                 CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            cancellationTokenSource.CancelAfter(TimeSpan.FromMilliseconds(TcpConnectionTimeoutMilliseconds));
+            cancellationTokenSource.CancelAfter(
+                TimeSpan.FromMilliseconds(TcpConnectionTimeoutMilliseconds));
 
-            await client.ConnectAsync(host, port, cancellationTokenSource.Token).ConfigureAwait(false);
+            await client
+                .ConnectAsync(host, port, cancellationTokenSource.Token)
+                .ConfigureAwait(false);
 
             return client.Connected;
         }
@@ -586,7 +603,8 @@ namespace NuciWeb.HTTP
             using CancellationTokenSource cancellationTokenSource =
                 CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            cancellationTokenSource.CancelAfter(TimeSpan.FromMilliseconds(HttpProbeTimeoutMilliseconds));
+            cancellationTokenSource.CancelAfter(
+                TimeSpan.FromMilliseconds(HttpProbeTimeoutMilliseconds));
 
             using HttpResponseMessage response = await HttpClient.SendAsync(
                 request,

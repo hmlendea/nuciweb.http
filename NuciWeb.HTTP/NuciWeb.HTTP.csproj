@@ -16,7 +16,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NuciExtensions" Version="6.0.0" />
+    <PackageReference Include="NuciExtensions" Version="6.0.4" />
   </ItemGroup>
 
 </Project>

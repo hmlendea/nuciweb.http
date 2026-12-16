@@ -224,12 +224,15 @@ The `.NET` workflow restores dependencies, compiles the solution, and executes a
 
 | Package | Version | Scope | Purpose |
 |---------|---------|-------|---------|
-| `NuciExtensions` | 5.3.1 | Runtime | Randomises connectivity endpoint and public IP provider order |
+| `NuciExtensions` | 6.0.0 | Runtime | Randomises connectivity endpoint and public IP provider order |
+
+Dependabot is configured in `.github/dependabot.yml`. It opens automated pull requests to update NuGet package references. Dependency changes are validated by the `.NET` workflow.
 ⚙️ GitHub Actions
 
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
 | [.NET](https://github.com/hmlendea/nuciweb.http/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores dependencies, builds the solution, and runs tests for pushes and pull requests targeting `master`. |
+| [Dependabot](https://github.com/hmlendea/nuciweb.http/blob/master/.github/dependabot.yml) | Automated dependency updates | Opens pull requests to update NuGet package references daily; tests and security scans apply to those PRs via the existing workflows. |
 | [GitHub Release](https://github.com/hmlendea/nuciweb.http/blob/master/.github/workflows/github-release.yml) | GitHub package releases | Creates and uploads NuGet packages for published GitHub releases. |
 | [NuGet.org Release](https://github.com/hmlendea/nuciweb.http/blob/master/.github/workflows/nuget-release.yml) | NuGet.org publishing | Creates and publishes the NuGet package for published GitHub releases using OIDC. |
 | [Security](https://github.com/hmlendea/nuciweb.http/blob/master/.github/workflows/security.yml) | Security scanning | Checks vulnerable dependencies and runs CodeQL analysis for pushes, pull requests, and a weekly schedule. |

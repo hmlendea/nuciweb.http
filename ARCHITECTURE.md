@@ -282,7 +282,7 @@ The principal dependency rules are:
 | `System.Net.NetworkInformation` (Ping) | ICMP connectivity probing | Direct `Ping` class instantiation with timeout configuration | Synchronous API wrapped with `async` state machine; timeout granularity is per-host (2 seconds) |
 | `System.Net.Sockets` (TcpClient) | TCP connectivity probing | Direct instantiation with connection timeout | Synchronous connection attempt; no built-in keep-alive or partial failures |
 | `System.Text.RegularExpressions` (Regex) | User-agent pattern matching | Pattern compiled inline on each call (no caching) | Regex is compiled and executed repeatedly; pattern string is private static |
-| `NuciExtensions` (v5.3.1) | Collection shuffling utility (`.Shuffle()`) | Extension method called on `List<string>` | Adds external dependency; simplifies randomisation without reimplementation |
+| `NuciExtensions` (v6.0.0) | Collection shuffling utility (`.Shuffle()`) | Extension method called on `List<string>` | Adds external dependency; simplifies randomisation without reimplementation |
 
 ## 🚀 Deployment and Operations
 

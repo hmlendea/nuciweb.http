@@ -224,7 +224,7 @@ The `.NET` workflow restores dependencies, compiles the solution, and executes a
 
 | Package | Version | Scope | Purpose |
 |---------|---------|-------|---------|
-| `NuciExtensions` | 6.0.0 | Runtime | Randomises connectivity endpoint and public IP provider order |
+| `NuciExtensions` | 6.0.4 | Runtime | Randomises connectivity endpoint and public IP provider order |
 
 Dependabot is configured in `.github/dependabot.yml`. It opens automated pull requests to update NuGet package references. Dependency changes are validated by the `.NET` workflow.
 ⚙️ GitHub Actions

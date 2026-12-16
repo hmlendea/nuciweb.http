@@ -111,7 +111,7 @@ nuciweb.http/
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="NuciExtensions" Version="6.0.0" />
+    <PackageReference Include="NuciExtensions" Version="6.0.4" />
   </ItemGroup>
 </Project>
 ```
@@ -130,10 +130,10 @@ nuciweb.http/
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
   </ItemGroup>
 </Project>
 ```

@@ -90,11 +90,11 @@ nuciweb.http/
 
 | Dependency | Version | Purpose |
 |------------|---------|---------|
-| `NuciExtensions` | 6.0.0 | Collection shuffling utility |
-| `Microsoft.NET.Test.Sdk` | 18.10.1 | Test runner (test project) |
+| `NuciExtensions` | 6.0.4 | Collection shuffling utility |
+| `Microsoft.NET.Test.Sdk` | 18.13.0 | Test runner (test project) |
 | `Moq` | 4.21.0 | Mocking framework (test project) |
 | `NUnit` | 5.0.0 | Test framework (test project) |
-| `NUnit3TestAdapter` | 6.3.1 | Test adapter (test project) |
+| `NUnit3TestAdapter` | 6.4.0 | Test adapter (test project) |
 | `TngTech.ArchUnitNET.NUnit` | 0.13.5 | Architecture testing framework (Architecture test project) |
 | `Microsoft.AspNetCore.App` | Framework | HTTP probe server (test project) |
 

@@ -15,7 +15,7 @@ namespace NuciWeb.HTTP.UnitTests
         private Func<Task<string>> originalFetchHtmlAsync = null!;
 
     private static string DefaultUserAgent =>
-        "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0";
+        "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0";
 
     [SetUp]
     public void SetUp()
@@ -135,15 +135,15 @@ namespace NuciWeb.HTTP.UnitTests
     }
 
     [Test]
-    public async Task GivenDefaultCreateAsync_WhenFetcherThrows_ThenPropagatesException()
+    public async Task GivenDefaultCreateAsync_WhenFetcherThrows_ThenUsesFallbackUserAgent()
     {
-        SetFetchHtmlAsync(() => throw new InvalidOperationException("forced async failure"));
+        SetFetchHtmlAsync(() => throw new HttpRequestException("Source unavailable."));
 
-        InvalidOperationException? exception = await Assert.ThrowsAsync<InvalidOperationException>(
-            async () => await HttpClientCreator.CreateAsync());
+        HttpClient client = await HttpClientCreator.CreateAsync();
 
-        Assert.That(exception, Is.Not.Null);
-        Assert.That(exception!.Message, Is.EqualTo("forced async failure"));
+        Assert.That(
+            client.DefaultRequestHeaders.UserAgent.ToString(),
+            Is.EqualTo("Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"));
     }
 
     [Test]
@@ -158,16 +158,15 @@ namespace NuciWeb.HTTP.UnitTests
     }
 
     [Test]
-    public void GivenDefaultCreate_WhenFetcherThrows_ThenThrowsException()
+    public void GivenDefaultCreate_WhenFetcherThrows_ThenCreatesClientWithFallbackUserAgent()
     {
-        SetFetchHtmlAsync(() => throw new InvalidOperationException("forced sync failure"));
+        SetFetchHtmlAsync(() => throw new HttpRequestException("Source unavailable."));
 
-        Exception thrown = Assert.Throws<AggregateException>(() =>
-        {
-            _ = HttpClientCreator.CreateAsync().Result;
-        })!;
+        HttpClient client = HttpClientCreator.Create();
 
-        Assert.That(thrown.InnerException, Is.TypeOf<InvalidOperationException>());
+        Assert.That(
+            client.DefaultRequestHeaders.UserAgent.ToString(),
+            Is.EqualTo("Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"));
     }
 
     private static Func<Task<string>> GetFetchHtmlAsync()

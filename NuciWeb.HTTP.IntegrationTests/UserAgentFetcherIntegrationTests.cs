@@ -1,4 +1,5 @@
 using System;
+using System.Net.Http;
 using System.Reflection;
 using System.Threading.Tasks;
 
@@ -44,7 +45,7 @@ namespace NuciWeb.HTTP.IntegrationTests
 
             Assert.That(
                 userAgent,
-                Is.EqualTo("Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0"));
+                Is.EqualTo("Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"));
         }
 
         [Test]
@@ -71,14 +72,16 @@ namespace NuciWeb.HTTP.IntegrationTests
         }
 
         [Test]
-        public async Task GivenSourceFailure_WhenGettingUserAgent_ThenFailureIsPropagated()
+        public async Task GivenSourceFailure_WhenGettingUserAgent_ThenFallbackValueIsReturned()
         {
-            SetFetchHtmlAsync(() => throw new InvalidOperationException("Simulated source failure."));
+            SetFetchHtmlAsync(() => throw new HttpRequestException("Source unavailable."));
 
-            InvalidOperationException? exception = await Assert.ThrowsAsync<InvalidOperationException>(
-                async () => await new UserAgentFetcher().GetUserAgent());
+            UserAgentFetcher fetcher = new();
+            string userAgent = await fetcher.GetUserAgent();
 
-            Assert.That(exception!.Message, Is.EqualTo("Simulated source failure."));
+            Assert.That(
+                userAgent,
+                Is.EqualTo("Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"));
         }
 
         private static Func<Task<string>> GetFetchHtmlAsync()

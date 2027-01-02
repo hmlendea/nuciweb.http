@@ -114,7 +114,8 @@ flowchart TD
     C --> D
     D -->|yes| E
     D -->|no| F
-    F --> G
+    F -->|success| G
+    F -->|"failure"| J
     G --> H
     H -->|yes| I
     H -->|no| J
@@ -218,7 +219,7 @@ graph LR
 
 ### Error Handling
 
-- `HttpClientCreator.CreateAsync(IUserAgentFetcher)` propagates exceptions from the fetcher; no retry or fallback
+- `HttpClientCreator.CreateAsync(IUserAgentFetcher)` propagates exceptions from a custom fetcher; no retry
 - `UserAgentFetcher.GetUserAgent()` silently falls back to hardcoded user-agent if remote fetch fails or regex finds no match
 - `NetworkUtils.HasInternetAccessAsync()` returns `false` if all probes fail; does not throw
 - `NetworkUtils.GetPublicIpAddress()` throws `InvalidOperationException` with aggregated errors if all IP sources fail; throws `InvalidOperationException` if no internet access detected

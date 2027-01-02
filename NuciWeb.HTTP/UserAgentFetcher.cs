@@ -15,7 +15,7 @@ namespace NuciWeb.HTTP
         private string cachedValue = null!;
 
         private static string FallbackUserAgent =>
-            "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0";
+            "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0";
 
         private static string UserAgentSourceUrl =>
             "https://www.whatismybrowser.com/guides/the-latest-user-agent/firefox";
@@ -34,7 +34,16 @@ namespace NuciWeb.HTTP
                 return cachedValue;
             }
 
-            string html = await FetchHtmlAsync().ConfigureAwait(false);
+            string html;
+
+            try
+            {
+                html = await FetchHtmlAsync().ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return FallbackUserAgent;
+            }
 
             Match match = Regex.Match(html, UserAgentPattern);
 

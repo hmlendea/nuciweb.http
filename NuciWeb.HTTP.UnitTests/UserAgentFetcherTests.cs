@@ -1,4 +1,5 @@
 using System;
+using System.Net.Http;
 using System.Reflection;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -105,6 +106,20 @@ namespace NuciWeb.HTTP.UnitTests
     public async Task GivenFetchResultWithoutMatchingUserAgent_WhenGettingUserAgent_ThenReturnsFallbackValue()
     {
         SetFetchHtmlAsync(() => Task.FromResult("<html><body>no valid firefox user agent here</body></html>"));
+
+        UserAgentFetcher fetcher = new();
+
+        string userAgent = await fetcher.GetUserAgent();
+
+        Assert.That(
+            userAgent,
+            Is.EqualTo("Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0"));
+    }
+
+    [Test]
+    public async Task GivenSourceFailure_WhenGettingUserAgent_ThenReturnsFallbackValue()
+    {
+        SetFetchHtmlAsync(() => throw new HttpRequestException("Source unavailable."));
 
         UserAgentFetcher fetcher = new();
 

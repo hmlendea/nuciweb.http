@@ -131,7 +131,7 @@ For a fixed value without a provider, call `HttpClientCreator.Create("ExampleCli
 
 - `GetPublicIpAddress()` accepts IPv4 responses only
 - Connectivity endpoints, provider lists, timeouts, and cache intervals are not publicly configurable
-- `UserAgentFetcher` propagates download failures; its fallback is used only when retrieved HTML contains no matching User-Agent
+- The default user-agent fetcher falls back to a built-in value when the source is unavailable or has no matching User-Agent
 - Public IP retrieval, reverse DNS resolution, and connectivity waiting expose synchronous APIs and may block the calling thread
 
 ## 📦 Installation
